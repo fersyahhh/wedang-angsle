@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wedangsle | Kelompok 3</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Be+Vietnam+Pro:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#5d4800",
+                    "on-background": "#39382f",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#9f9d97",
+                    "primary-container": "#ffc0cb",
+                    "tertiary-dim": "#c2185b",
+                    "surface-dim": "#fce4ec",
+                    "secondary": "#ec407a",
+                    "primary-dim": "#c2185b",
+                    "secondary-fixed": "#f8bbd0",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#ffc0cb",
+                    "inverse-surface": "#0f0e0b",
+                    "tertiary-fixed": "#f48fb1",
+                    "on-secondary-container": "#880e4f",
+                    "surface-tint": "#ec407a",
+                    "on-secondary-fixed": "#ad1457",
+                    "surface-container-high": "#fce4ec",
+                    "on-tertiary-fixed-variant": "#c2185b",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#f8bbd0",
+                    "inverse-primary": "#f48fb1",
+                    "on-error": "#ffffff",
+                    "error": "#b3374e",
+                    "primary": "#ec407a",
+                    "surface-bright": "#fffbff",
+                    "secondary-container": "#f8bbd0",
+                    "tertiary": "#e91e63",
+                    "error-container": "#f76a80",
+                    "on-primary-fixed": "#880e4f",
+                    "outline-variant": "#f8bbd0",
+                    "tertiary-container": "#f8bbd0",
+                    "on-secondary-fixed-variant": "#c2185b",
+                    "surface-container": "#fce4ec",
+                    "background": "#fffbff",
+                    "surface-container-low": "#fdf9f1",
+                    "surface-variant": "#ece8db",
+                    "on-surface": "#39382f",
+                    "on-tertiary-fixed": "#463600",
+                    "error-dim": "#770326",
+                    "on-primary-container": "#721f0f",
+                    "surface": "#fffbff",
+                    "on-error-container": "#68001f",
+                    "on-primary-fixed-variant": "#7e2817",
+                    "surface-container-highest": "#ece8db",
+                    "primary-fixed-dim": "#ff9782",
+                    "secondary-dim": "#445f42",
+                    "outline": "#838175",
+                    "tertiary-fixed-dim": "#e9c666",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#66655a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Be Vietnam Pro"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .organic-mask-1 {
+            border-radius: 100px 30px 100px 30px;
+        }
+        .organic-mask-2 {
+            border-radius: 30px 100px 30px 100px;
+        }
+        
+        /* Mobile Menu Styles */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            max-height: 400px;
+        }
+        
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: currentColor;
+            transition: all 0.3s ease-in-out;
+            border-radius: 3px;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+                line-height: 1.1;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<div class="flex justify-between items-center py-4">
+<a class="text-xl sm:text-2xl font-bold text-pink-800 dark:text-pink-500 italic font-headline" href="#">Wedangsle</a>
+            
+<!-- Desktop Navigation -->
+<div class="hidden md:flex items-center gap-6 lg:gap-8 font-headline text-sm tracking-tight">
+<a class="text-pink-800 dark:text-pink-400 font-bold border-b-2 border-pink-800 dark:border-pink-400 pb-1" href="#home">Home</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-pink-700 dark:hover:text-pink-300 transition-colors" href="#about">About</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-pink-700 dark:hover:text-pink-300 transition-colors" href="#menu">Menu</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-pink-700 dark:hover:text-pink-300 transition-colors" href="#contact">Contact</a>
+</div>
+            
+<!-- Desktop Order Button -->
+<a class="hidden md:block bg-primary hover:bg-primary-dim text-on-primary px-4 lg:px-6 py-2.5 rounded-full font-headline font-bold text-sm transition-transform active:scale-95 duration-300 shadow-lg shadow-primary/20" href="https://wa.me/6281381106586?text=Hello%20I%20want%20to%20order">
+                Order Now
+            </a>
+            
+<!-- Mobile Hamburger Button -->
+<button class="md:hidden hamburger text-pink-800 dark:text-pink-500 p-2 focus:outline-none" id="hamburger" aria-label="Toggle menu">
+<span class="block mb-1.5"></span>
+<span class="block mb-1.5"></span>
+<span class="block"></span>
+</button>
+</div>
+        
+<!-- Mobile Menu -->
+<div class="mobile-menu md:hidden" id="mobileMenu">
+<div class="py-4 space-y-3 border-t border-stone-200 dark:border-stone-700">
+<a class="block text-pink-800 dark:text-pink-400 font-bold font-headline py-2 px-4 rounded-lg hover:bg-pink-50 dark:hover:bg-stone-800 transition-colors" href="#home">Home</a>
+<a class="block text-stone-600 dark:text-stone-400 font-headline py-2 px-4 rounded-lg hover:bg-pink-50 dark:hover:bg-stone-800 transition-colors" href="#about">About</a>
+<a class="block text-stone-600 dark:text-stone-400 font-headline py-2 px-4 rounded-lg hover:bg-pink-50 dark:hover:bg-stone-800 transition-colors" href="#menu">Menu</a>
+<a class="block text-stone-600 dark:text-stone-400 font-headline py-2 px-4 rounded-lg hover:bg-pink-50 dark:hover:bg-stone-800 transition-colors" href="#contact">Contact</a>
+<a class="block bg-primary hover:bg-primary-dim text-on-primary px-6 py-3 rounded-full font-headline font-bold text-center transition-transform active:scale-95 duration-300 shadow-lg shadow-primary/20 mx-4 mt-4" href="https://wa.me/6281381106586?text=Hello%20I%20want%20to%20order">
+                    Order Now
+                </a>
+</div>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative pt-24 sm:pt-32 pb-12 sm:pb-20 overflow-hidden bg-gradient-to-br from-pink-50 via-rose-50 to-rose-100" id="home">
+<!-- Decorative Background Elements -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+<div class="absolute top-20 right-10 w-72 h-72 bg-pink-200/30 rounded-full blur-3xl animate-pulse"></div>
+<div class="absolute bottom-20 left-10 w-96 h-96 bg-rose-200/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-rose-100/10 rounded-full blur-3xl"></div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+<div class="grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
+<!-- Left Content -->
+<div class="space-y-6 sm:space-y-8 text-center md:text-left">
+<!-- Badge -->
+<div class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 bg-gradient-to-r from-pink-100 to-rose-100 border border-pink-200 rounded-full text-xs sm:text-sm font-bold text-pink-800 shadow-sm">
+<span class="material-symbols-outlined text-base sm:text-lg" data-icon="local_cafe">local_cafe</span>
+<span>Cita Rasa Nusantara Asli</span>
+</div>
+
+<!-- Main Heading -->
+<h1 class="hero-title text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-headline font-extrabold text-gray-900 leading-[1.1] -tracking-[0.02em]">
+                    Rasa Hangat Yang <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-rose-600 to-pink-700 italic">Membawa Pulang</span> Kenangan
+                </h1>
+
+<!-- Description -->
+<p class="text-base sm:text-lg lg:text-xl text-gray-700 max-w-2xl mx-auto md:mx-0 leading-relaxed">
+                    Wedang angsle bukan sekadar minuman, tapi cerita tentang kehangatan, kebersamaan, dan cita rasa khas Nusantara yang tak lekang oleh waktu.
+                </p>
+
+<!-- CTA Button -->
+<div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-2">
+<a class="group relative inline-flex items-center justify-center gap-3 bg-gradient-to-r from-pink-500 to-rose-600 hover:from-orange-700 hover:to-rose-700 text-white px-8 sm:px-10 py-4 sm:py-5 rounded-full font-headline font-bold text-base sm:text-lg shadow-2xl shadow-pink-500/40 hover:shadow-pink-600/50 transition-all duration-300 active:scale-95 overflow-hidden" href="https://wa.me/6281381106586?text=Halo%20saya%20ingin%20pesan%20Wedang%20Angsle">
+<!-- Shine Effect -->
+<span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700"></span>
+<span class="relative z-10">Pesan Sekarang</span>
+<span class="material-symbols-outlined relative z-10 text-xl sm:text-2xl group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+
+<!-- Trust Indicators -->
+<div class="flex flex-wrap items-center justify-center md:justify-start gap-6 sm:gap-8 pt-4 text-sm sm:text-base">
+<div class="flex items-center gap-2 text-gray-700">
+<span class="material-symbols-outlined text-pink-600 text-xl" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-semibold">100% Alami</span>
+</div>
+<div class="flex items-center gap-2 text-gray-700">
+<span class="material-symbols-outlined text-pink-600 text-xl" data-icon="favorite" data-weight="fill" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-semibold">Resep Tradisional</span>
+</div>
+<div class="flex items-center gap-2 text-gray-700">
+</div>
+</div>
+</div>
+
+<!-- Right Image -->
+<div class="relative group mt-8 md:mt-0">
+<!-- Glow Effects -->
+<div class="absolute -inset-4 bg-gradient-to-r from-pink-400 to-rose-400 rounded-[3rem] opacity-20 blur-2xl group-hover:opacity-30 transition-opacity duration-500"></div>
+                
+<!-- Main Image Container -->
+<div class="relative z-10 rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-2xl border-4 sm:border-8 border-white/80 backdrop-blur-sm transform group-hover:scale-[1.02] transition-transform duration-500">
+<img alt="Wedang Angsle - Minuman Tradisional Indonesia" class="w-full h-[350px] sm:h-[450px] lg:h-[550px] object-cover" src="images/wedag1.jpeg" onerror="this.src='https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800&h=600&fit=crop'"/>
+<!-- Overlay Gradient -->
+<div class="absolute inset-0 bg-gradient-to-t from-pink-900/20 via-transparent to-transparent"></div>
+</div>
+
+<!-- Floating Badge -->
+<div class="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 transform group-hover:rotate-3 transition-transform duration-300">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-2xl sm:text-3xl" data-icon="local_fire_department" data-weight="fill" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div>
+<p class="text-xs sm:text-sm font-bold text-gray-500 uppercase tracking-wide">Hangat & Segar</p>
+<p class="text-lg sm:text-xl font-headline font-extrabold text-gray-900">Setiap Hari</p>
+</div>
+</div>
+</div>
+
+<!-- Floating Stars -->
+<div class="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 bg-rose-400 rounded-full p-2 sm:p-3 shadow-lg animate-bounce">
+<span class="material-symbols-outlined text-white text-xl sm:text-2xl" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-12 sm:py-16 lg:py-24 bg-white" id="about">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 lg:mb-20 space-y-4 sm:space-y-6">
+<h2 class="text-xs sm:text-sm font-bold text-pink-700 tracking-widest uppercase">Our Story</h2>
+<p class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-headline font-extrabold text-gray-900">Wedang Angsle</p>
+<div class="w-16 sm:w-20 h-1.5 bg-gradient-to-r from-pink-400 to-rose-400 mx-auto rounded-full"></div>
+<!-- Main Description -->
+<p class="text-base sm:text-lg lg:text-xl text-gray-700 leading-relaxed mt-6 sm:mt-8 px-4">
+                    Wedang angsle adalah minuman tradisional khas Jawa dengan rasa manis, gurih, dan hangat, dibuat dari jahe, gula merah, santan, serta rempah seperti kayu manis, kapulaga, dan cengkeh. Minuman ini memberikan sensasi hangat, menenangkan, dan memiliki manfaat seperti menghangatkan tubuh, meredakan lelah, dan meningkatkan daya tahan. Cocok dinikmati hangat saat bersantai atau berkumpul bersama keluarga, wedang angsle tetap menjadi favorit hingga kini.
+                </p>
+</div>
+<div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+<!-- Bento Style Card 1 -->
+<div class="bg-gradient-to-br from-pink-50 to-rose-50 p-6 sm:p-8 lg:p-10 rounded-2xl space-y-4 sm:space-y-6 hover:shadow-xl hover:scale-[1.02] transition-all duration-500 border border-pink-100">
+<div class="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-2xl sm:text-3xl text-white" data-icon="spa" data-weight="fill" style="font-variation-settings: 'FILL' 1;">spa</span>
+</div>
+<h3 class="text-xl sm:text-2xl font-headline font-bold text-gray-900">Bahan Alami Pilihan</h3>
+<p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                        Setiap rempah dipilih langsung dari tanah vulkanik Jawa dan Sumatera, memastikan konsentrasi rasa dan khasiat kesehatan yang maksimal.
+                    </p>
+</div>
+<!-- Bento Style Card 2 (Highlight) -->
+<div class="bg-gradient-to-br from-pink-500 to-rose-600 text-white p-6 sm:p-8 lg:p-10 rounded-2xl space-y-4 sm:space-y-6 sm:col-span-2 md:col-span-1 md:scale-105 shadow-2xl hover:shadow-pink-500/50 transition-all duration-500">
+<div class="w-12 h-12 sm:w-16 sm:h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl sm:text-3xl text-white" data-icon="local_fire_department" data-weight="fill" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<h3 class="text-xl sm:text-2xl font-headline font-bold">Resep Turun Temurun</h3>
+<p class="text-sm sm:text-base opacity-95 leading-relaxed">
+                        Kami tidak hanya menyeduh; kami meracik dengan cinta. Rahasia kami terletak pada proses perebusan lambat yang menghormati kelembutan resep tradisional Jawa.
+                    </p>
+</div>
+<!-- Bento Style Card 3 -->
+<div class="bg-gradient-to-br from-pink-50 to-rose-50 p-6 sm:p-8 lg:p-10 rounded-2xl space-y-4 sm:space-y-6 hover:shadow-xl hover:scale-[1.02] transition-all duration-500 border border-pink-100">
+<div class="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-2xl sm:text-3xl text-white" data-icon="favorite" data-weight="fill" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<h3 class="text-xl sm:text-2xl font-headline font-bold text-gray-900">Kehangatan Keluarga</h3>
+<p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                        Dengan menyeimbangkan kekuatan rasa tradisional dan kelembutan modern, kami menciptakan minuman yang terasa seperti pelukan hangat untuk dunia masa kini.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Section (Single Product Focus) -->
+<section class="py-12 sm:py-16 lg:py-24 bg-gradient-to-br from-pink-50 via-rose-50 to-rose-100" id="menu">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<div class="bg-white rounded-2xl sm:rounded-[3rem] overflow-hidden shadow-2xl flex flex-col md:flex-row">
+<div class="md:w-1/2 relative h-64 sm:h-96 md:h-auto">
+<img alt="Wedang Angsle - Minuman Tradisional Jawa" class="absolute inset-0 w-full h-full object-cover" src="images/wedag2.jpeg" onerror="this.src='https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800&h=600&fit=crop'"/>
+<div class="absolute inset-0 bg-gradient-to-t from-pink-900/40 to-transparent"></div>
+<div class="absolute bottom-4 sm:bottom-8 left-4 sm:left-8 text-white">
+<span class="bg-gradient-to-r from-pink-500 to-rose-600 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg">Minuman Favorit</span>
+</div>
+<!-- Decorative Badge -->
+<div class="absolute top-4 sm:top-8 right-4 sm:right-8 bg-white rounded-full p-2 sm:p-3 shadow-xl">
+<span class="material-symbols-outlined text-pink-600 text-xl sm:text-2xl" data-icon="local_fire_department" data-weight="fill" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<div class="md:w-1/2 p-6 sm:p-8 lg:p-12 xl:p-20 flex flex-col justify-center space-y-6 sm:space-y-8">
+<div class="space-y-3 sm:space-y-4">
+<span class="text-pink-700 font-bold tracking-[0.2em] uppercase text-xs sm:text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="restaurant">restaurant</span>
+                        Menu Spesial
+                    </span>
+<h2 class="text-3xl sm:text-4xl lg:text-5xl font-headline font-extrabold text-gray-900">Wedang Angsle</h2>
+</div>
+<p class="text-sm sm:text-base lg:text-lg text-gray-700 leading-relaxed">
+                        Wedang angsle adalah minuman tradisional khas Jawa Timur dengan rasa manis, gurih, dan hangat, dibuat dari jahe, gula merah, santan, serta rempah seperti kayu manis, kapulaga, dan cengkeh. Cocok dinikmati hangat saat bersantai atau berkumpul bersama keluarga.
+                    </p>
+<div class="flex items-baseline gap-2">
+<span class="text-xs sm:text-sm text-gray-600 font-medium">Harga</span>
+<span class="text-3xl sm:text-4xl lg:text-5xl font-headline font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-rose-600">Rp20.000</span>
+</div>
+<a class="flex items-center justify-center gap-2 sm:gap-3 bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white py-4 sm:py-5 rounded-full font-headline font-bold text-base sm:text-lg lg:text-xl transition-all hover:scale-[1.02] active:scale-95 shadow-xl shadow-pink-500/30 hover:shadow-pink-600/40" href="https://wa.me/6281381106586?text=Halo%20saya%20ingin%20pesan%20Wedang%20Angsle">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+                        Pesan Sekarang
+                    </a>
+<div class="grid grid-cols-2 gap-3 sm:gap-4 pt-4 sm:pt-6">
+<div class="flex items-center gap-2 sm:gap-3 p-3 sm:p-4 bg-gradient-to-br from-pink-50 to-rose-50 border border-pink-100 rounded-xl sm:rounded-2xl">
+<span class="material-symbols-outlined text-pink-600 text-lg sm:text-2xl" data-icon="verified">verified</span>
+<span class="text-xs sm:text-sm font-bold text-gray-800">100% Alami</span>
+</div>
+<div class="flex items-center gap-2 sm:gap-3 p-3 sm:p-4 bg-gradient-to-br from-pink-50 to-rose-50 border border-pink-100 rounded-xl sm:rounded-2xl">
+<span class="material-symbols-outlined text-pink-600 text-lg sm:text-2xl" data-icon="favorite">favorite</span>
+<span class="text-xs sm:text-sm font-bold text-gray-800">Resep Tradisional</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-12 sm:py-16 lg:py-24 bg-gradient-to-br from-pink-50 via-rose-50 to-rose-100 relative overflow-hidden" id="contact">
+<!-- Floating organic blobs for background -->
+<div class="absolute -top-24 -right-24 w-64 sm:w-96 h-64 sm:h-96 bg-pink-200/30 rounded-full blur-3xl animate-pulse"></div>
+<div class="absolute -bottom-24 -left-24 w-64 sm:w-96 h-64 sm:h-96 bg-rose-200/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 text-center space-y-8 sm:space-y-12">
+<div class="space-y-4 sm:space-y-6">
+<h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-headline font-extrabold text-gray-900 tracking-tight px-4">Mari Berbincang</h2>
+<p class="text-base sm:text-lg lg:text-xl text-gray-700 max-w-2xl mx-auto px-4 leading-relaxed">
+                    Punya permintaan khusus atau ingin memesan untuk acara Anda? Kami siap melayani dengan sepenuh hati. Hubungi kami sekarang!
+                </p>
+</div>
+<div class="flex flex-col md:flex-row justify-center items-center gap-6 sm:gap-8 px-4">
+<a class="group bg-white p-2 pr-6 sm:pr-10 rounded-full flex items-center gap-3 sm:gap-6 shadow-xl hover:shadow-2xl transition-all duration-300 w-full sm:w-auto max-w-sm hover:scale-105" href="https://wa.me/6281381106586?text=Halo%20saya%20ingin%20bertanya%20tentang%20Wedang%20Angsle">
+<div class="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-pink-500 to-rose-600 rounded-full flex items-center justify-center text-white group-hover:rotate-12 transition-transform flex-shrink-0 shadow-lg">
+<span class="material-symbols-outlined text-2xl sm:text-3xl" data-icon="chat" data-weight="fill" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+<div class="text-left">
+<span class="block text-xs font-bold text-pink-700 uppercase tracking-widest">Hubungi Kami</span>
+<span class="block text-base sm:text-xl font-headline font-bold text-gray-900">Chat via WhatsApp</span>
+</div>
+</a>
+<div class="flex items-center gap-4 sm:gap-6">
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full border-t border-stone-200 dark:border-stone-800 mt-12 sm:mt-16 lg:mt-20 bg-stone-50 dark:bg-stone-950">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6">
+<div class="space-y-2 text-center md:text-left">
+<a class="text-lg sm:text-xl font-bold text-pink-800 dark:text-pink-500 font-headline italic" href="#">Wedangsle</a>
+<p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 font-body">© 2026 Wedangsle. Kelompok 3</p>
+</div>
+<div class="flex gap-4 sm:gap-6 lg:gap-8">
+<a class="text-stone-400 hover:text-pink-600 dark:hover:text-pink-400 transition-colors hover:translate-y-[-2px] duration-300 text-xs sm:text-sm font-semibold" href="https://wa.me/6281381106586?text=Halo%20saya%20ingin%20bertanya%20tentang%20Wedang%20Angsle">WhatsApp</a>
+</div>
+</div>
+</footer>
+
+<script>
+    // Hamburger Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+    });
+    
+    // Close mobile menu when clicking on a link
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+        });
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+        const isClickInsideMenu = mobileMenu.contains(event.target);
+        const isClickOnHamburger = hamburger.contains(event.target);
+        
+        if (!isClickInsideMenu && !isClickOnHamburger && mobileMenu.classList.contains('active')) {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+        }
+    });
+</script>
+</body></html>
